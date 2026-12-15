@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FictitiousPlay.FourByFour.slice_classification",
+    "FictitiousPlay.FourByFour.not_fsigma",
+    "FictitiousPlay.FourByFour.refutation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

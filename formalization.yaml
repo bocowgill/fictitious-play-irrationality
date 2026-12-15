@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal convergence of fictitious play is not semialgebraic"
+  description: >-
+    An explicit affine family of two-player games with four actions per player
+    has universal convergence of simultaneous fictitious play precisely at the
+    irrational parameters in the open unit interval. Universal convergence
+    quantifies over every initial mixed profile of weight one and every legal
+    choice among pure best responses, and means convergence in distance to the
+    Nash equilibrium set. Consequently the class of universally convergent
+    four-by-four games is not a countable union of closed sets. In particular,
+    no finite Boolean combination of polynomial sign tests on the payoffs
+    characterizes universal convergence at that game size.
+  authors:
+    - "Bo Cowgill"
+  responsible_maintainers:
+    - "Bo Cowgill"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["econ.TH", "math.DS"]
+  msc2020: ["91A05", "91A26"]
+
+sources:
+  - title: "An arithmetic obstruction to a finite payoff test for fictitious play"
+    type: "original-proof"
+    relationship: "other"
+    location: "README.md"
+    note: "This repository gives the mathematical argument and its Lean formalization."
+  - title: "Characterizing universal convergence of fictitious play"
+    type: "web post"
+    id: "https://we-solve.github.io/problems/characterizing-universal-convergence-of-fictitious-play/"
+    relationship: "background"
+    note: "We-Solve Econ-11 asks for a characterization in terms of the payoff arrays. The semialgebraicity question is a proposed variant."
+
+related_formalizations:
+  - id: "https://github.com/bocowgill/formal-conjectures/blob/6aef88d60cd1c8d9e043c9011358acbd46b600d3/FormalConjectures/Other/FictitiousPlay.lean"
+    relationship: "builds-on"
+    note: "Provides the model and states the semialgebraicity question in Formal Conjectures PR #10555."
+
+status:
+  scope: >-
+    The classification covers the open unit interval in the explicit four-by-four
+    family. The resulting topological obstruction and refutation concern the
+    full payoff space at that game size. The general payoff classification and
+    Borel question remain open in this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "FictitiousPlay.FourByFour.slice_classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "FictitiousPlay.FourByFour.not_fsigma"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "FictitiousPlay.FourByFour.refutation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        OpenAI Codex helped formalize the proof using Lean and Mathlib. It also
+        helped check the statements and prepare the submission.
+  notes: "Model versions and usage costs were not tracked for this formalization."
+
+fidelity:
+  divergences: >-
+    The definitions reproduce the Formal Conjectures draft's independent marginal
+    profiles, weight-one initialization, simultaneous moves, unrestricted pure
+    best-response ties, and Euclidean convergence to the exact Nash set.
+    The refutation is the negation of the draft's semialgebraicity statement.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The declaration types were checked against the mathematical account and the
+    pinned draft statement. The axiom audit uses Lean's print axioms command.
+
+alignment:
+  namespace: "FictitiousPlay.FourByFour"
+  statements:
+    - source: "README, main theorem"
+      lean: "FictitiousPlay.FourByFour.slice_classification"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Why the convergence class is not Fσ"
+      lean: "FictitiousPlay.FourByFour.not_fsigma"
+      module: "Solution"
+      status: "proved"
+      note: "Expressed by denying that the complement is Gδ."
+    - source: "Formal Conjectures PR #10555, classification.variants.semialgebraic"
+      lean: "FictitiousPlay.FourByFour.refutation"
+      module: "Solution"
+      status: "proved"
+      note: "The exact negation of the proposed assertion."
+
+acknowledgements: >-
+  We-Solve Econ-11 motivates the question. The model builds on the Formal
+  Conjectures draft. OpenAI Codex helped formalize the proof in Lean using Mathlib.
